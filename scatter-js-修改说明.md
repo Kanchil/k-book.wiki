@@ -1,5 +1,3 @@
-# scatter-js 修改
-
 # 说明
 > 这里列出的方法都由三方应用调用，封装的js通过向native app发送消息的方式，把三方应用的传参带给native app，
 经由native app处理得到结果后调用挂载到window对象的executeCallback方法，将结果传给封装的js，再由封装的
