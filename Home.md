@@ -1,0 +1,295 @@
+# scatter-js 修改
+
+# 说明
+> 这里列出的方法都由三方应用调用，封装的js通过向native app发送消息的方式，把三方应用的传参带给native app，
+经由native app处理得到结果后调用挂载到window对象的executeCallback方法，将结果传给封装的js，再由封装的
+js返回native app处理后得到的结果给三方应用。
+
+> native app成功注入js后，调用window对象上的sendLoaded方法，发送scatterLoaded事件，通知三方应用scatter对象已经准备就绪。
+
+## 向native app发送消息的方式
+```
+// 传参格式
+const params = {
+    id: xxx,
+    type: 'xxx',
+    paload: {
+        ...
+    }
+}
+// 安卓
+window.DAppPlayExtend && window.DAppPlayExtend.sendApiRequest(JSON.stringify(params))
+// iOS
+window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.sendApiRequest.postMessage(params)
+```
+
+## native app回传给封装的js的方式
+```
+    // 执行window对象上的executeCallback方法，将处理的结果传入函数
+    window.executeCallback = (result) => {
+       if (typeof result == 'string') {
+           result = JSON.parse(result)
+       }
+       lockMap[result.id].release()
+       resultMap[result.id] = result.payload
+       // 销毁锁对象
+       delete lockMap[result.id]
+   }
+   // result的格式
+   result = {
+        id: xxx,
+        payload: {}
+   }
+```
+
+## 方法说明
+* getVersion
+> 返回版本信息
+```
+// 接到的值格式
+{
+    id: xxxx,  // 唯一随机ID
+    type: 'getVersion', // 类型
+    payload: {} // 载荷
+}
+// 返回的值格式：
+{
+    id: xxx,
+    payload: "8.4.0" // 版本号
+}
+```
+* getIdentity
+> 返回身份信息
+```
+接到的值格式：
+{
+    id: xxxx,  // 唯一随机ID
+    type: 'getOrRequestIdentity', // 类型
+    // 载荷
+    payload: {
+        fields: requiredFields
+    }
+}
+// requiredFields是一个对象
+const requiredFields = {
+    personal: ['firstname', 'lastname', 'email', 'birthdate'], // 可选
+    location: ['phone', 'address', 'city', 'state', 'country', 'zipcode'], // 可选
+    // 可选
+    accounts: [
+        {blockchain:'eos', host:'127.0.0.1', port:8888, chainId:'aca....'}
+    ]
+}
+// 返回的值格式：
+{
+    // 可选
+    personal:{
+        firstname:'Clark',
+        lastname:'Kent',
+        email:'superheroes@anonymous.com',
+        birthdate:'29-3-1938'
+    },
+    // 可选
+    location:{
+        phone:'555-5555',
+        address:'1938 Sullivan Lane',
+        city:'Nowhere',
+        state:'OK',
+        country:{ code:'US', name:'United States' },
+        zipcode:'73038'
+    },
+    // 可选
+    accounts:[
+        {
+            blockchain:'eos',
+            name:'testaccount',
+            authority:'active',
+            publicKey:'EOS6MRyAjQq...'
+        }
+    ],
+    hash: "209fc3ed71c85e55bb9af14258856d66699d5e26ab487e022c61312bb94efd2e",
+    kys: false,
+    name: "ding",
+    publicKey: "EOS6cMkDMRPKgDdDhCjmzxy1spk6CKJp2kcpFcHdL4vQFwMRXrJbM"
+}
+```
+* getIdentityFromPermissions
+> 从权限组中返回身份
+```
+接到的值格式：
+{
+    id: xxxx,  // 唯一随机ID
+    type: 'getVersion', // 类型
+    payload: {} // 载荷
+}
+返回的值格式：
+{
+    // 可选
+    personal:{
+        firstname:'Clark',
+        lastname:'Kent',
+        email:'superheroes@anonymous.com',
+        birthdate:'29-3-1938'
+    },
+    // 可选
+    location:{
+        phone:'555-5555',
+        address:'1938 Sullivan Lane',
+        city:'Nowhere',
+        state:'OK',
+        country:{ code:'US', name:'United States' },
+        zipcode:'73038'
+    },
+    // 可选
+    accounts:[
+        {
+            blockchain:'eos',
+            name:'testaccount',
+            authority:'active',
+            publicKey:'EOS6MRyAjQq...'
+        }
+    ],
+    hash: "209fc3ed71c85e55bb9af14258856d66699d5e26ab487e022c61312bb94efd2e",
+    kys: false,
+    name: "ding",
+    publicKey: "EOS6cMkDMRPKgDdDhCjmzxy1spk6CKJp2kcpFcHdL4vQFwMRXrJbM"
+}
+```
+* forgetIdentity
+> 忘记身份
+```
+// 接到的值格式
+{
+    id: xxx,
+    type: 'forgetIdentity',
+    payload: {}
+}
+// 返回值格式
+{
+    id: xxx,
+    payload: boolean // true或者false
+}
+```
+* authenticate
+> 鉴权
+```
+// 接到的值格式
+{
+    id: xxx,
+    type: 'authenticate',
+    payload: {}
+}
+// 返回值格式
+{
+    id: xxx,
+    payload: {}
+}
+```
+* getArbitrarySignature
+> 对任意属性签名
+```$xslt
+// 接到的值格式
+{
+    id: xxx,
+    type: 'requestArbitrarySignature',
+    payload: {
+        publicKey: 'xxxx',
+        data: {},
+        whatfor: 'xxx',
+        isHash: boolean // true或false
+    }
+}
+// 返回值格式
+```
+* getPublicKey
+> 获取公钥
+```$xslt
+// 接到的值格式
+{
+    id: xxx,
+    type: 'getPublicKey',
+    payload: {
+        blockchain: 'xxx'
+    }
+}
+// 返回值格式
+```
+* linkAccount
+> 连接账号
+```$xslt
+// 接收值的格式
+{
+    id: xxx,
+    type: 'linkAccount',
+    payload: {
+        publicKey: 'xxx',
+        account: 'xxx',
+        network: {}
+    }
+}
+// 返回值格式
+```
+* suggestNetwork
+> 请求添加网络
+```$xslt
+// 接收值的格式
+{
+    id: xxx,
+    type: 'requestAddNetwork',
+    payload: {
+        network: {}
+    }
+}
+// 返回值格式
+{
+    id: xxx,
+    payload: boolean // true或者false
+}
+```
+* requestSignature
+> 请求签名
+```$xslt
+// 接收值的格式
+{
+    id: xxx,
+    type: 'requestSignature',
+    payload: {
+        buf: {},
+        messages: [],
+        network: {},
+        requiredFields: {
+            accounts: [],
+            location: [],
+            personal: []
+        },
+        transaction: {
+            actions: [
+                {...}
+            ]
+            ...
+        }
+    }
+}
+// 返回值格式
+{
+    signatures: ['SIG_K1_KmKHgTpLuPNc7L6S7NkaJSyNknUoWuzi4VCKcuyCj1WWCMH2cMtqURaJG8LdeyHk8xSs3nUkGWT6WM4f3NXRjvvurKPPqw'],
+    returnedFields:{}
+}
+```
+* createTransaction
+> 创建交易
+```$xslt
+// 接收值格式
+{
+    id: xxx,
+    type: 'createTransaction',
+    payload: {
+        blockchain,
+        actions,
+        account,
+        network
+    }
+}
+// 返回值格式
+```
+* requireVersion
+> 旧版本中的方法（三方应用会请求版本号）
