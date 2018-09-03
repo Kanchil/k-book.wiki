@@ -43,8 +43,22 @@ window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.
 ```
 
 ## 方法说明
+* getVersion
+> 返回版本信息
 ```
-* **getIdentity**
+// 接到的值格式
+{
+    id: xxxx,  // 唯一随机ID
+    type: 'getVersion', // 类型
+    payload: {} // 载荷
+}
+// 返回的值格式：
+{
+    id: xxx,
+    payload: "8.4.0" // 版本号
+}
+```
+* getIdentity
 > 返回身份信息
 ```
 接到的值格式：
@@ -98,8 +112,7 @@ const requiredFields = {
     publicKey: "EOS6cMkDMRPKgDdDhCjmzxy1spk6CKJp2kcpFcHdL4vQFwMRXrJbM"
 }
 ```
-
-* **getIdentityFromPermissions**
+* getIdentityFromPermissions
 > 从权限组中返回身份
 ```
 接到的值格式：
@@ -141,7 +154,7 @@ const requiredFields = {
     publicKey: "EOS6cMkDMRPKgDdDhCjmzxy1spk6CKJp2kcpFcHdL4vQFwMRXrJbM"
 }
 ```
-* **forgetIdentity**
+* forgetIdentity
 > 忘记身份
 ```
 // 接到的值格式
@@ -156,83 +169,6 @@ const requiredFields = {
     payload: boolean // true或者false
 }
 ```
-* **suggestNetwork**
-> 请求添加网络
-```$xslt
-// 接收值的格式
-{
-    id: xxx,
-    type: 'requestAddNetwork',
-    payload: {
-        network: {}
-    }
-}
-// 返回值格式
-{
-    id: xxx,
-    payload: boolean // true或者false
-}
-```
-* **requestSignature**
-> 请求签名
-```$xslt
-// 接收值的格式
-{
-    id: xxx,
-    type: 'requestSignature',
-    payload: {
-        buf: {},
-        messages: [],
-        network: {},
-        requiredFields: {
-            accounts: [],
-            location: [],
-            personal: []
-        },
-        transaction: {
-            actions: [
-                {...}
-            ]
-            ...
-        }
-    }
-}
-// 返回值格式
-{
-    signatures: ['SIG_K1_KmKHgTpLuPNc7L6S7NkaJSyNknUoWuzi4VCKcuyCj1WWCMH2cMtqURaJG8LdeyHk8xSs3nUkGWT6WM4f3NXRjvvurKPPqw'],
-    returnedFields:{}
-}
-```
-* **getArbitrarySignature**
-> 对任意属性签名
-```$xslt
-// 接到的值格式
-{
-    id: xxx,
-    type: 'requestArbitrarySignature',
-    payload: {
-        publicKey: 'xxxx',
-        data: {},
-        whatfor: 'xxx',
-        isHash: boolean // true或false
-    }
-}
-// 返回值格式
-```
-* getVersion
-> 返回版本信息
-```
-// 接到的值格式
-{
-    id: xxxx,  // 唯一随机ID
-    type: 'getVersion', // 类型
-    payload: {} // 载荷
-}
-// 返回的值格式：
-{
-    id: xxx,
-    payload: "8.4.0" // 版本号
-}
 * authenticate
 > 鉴权
 ```
@@ -247,6 +183,22 @@ const requiredFields = {
     id: xxx,
     payload: {}
 }
+```
+* getArbitrarySignature
+> 对任意属性签名
+```$xslt
+// 接到的值格式
+{
+    id: xxx,
+    type: 'requestArbitrarySignature',
+    payload: {
+        publicKey: 'xxxx',
+        data: {},
+        whatfor: 'xxx',
+        isHash: boolean // true或false
+    }
+}
+// 返回值格式
 ```
 * getPublicKey
 > 获取公钥
@@ -275,6 +227,53 @@ const requiredFields = {
     }
 }
 // 返回值格式
+```
+* suggestNetwork
+> 请求添加网络
+```$xslt
+// 接收值的格式
+{
+    id: xxx,
+    type: 'requestAddNetwork',
+    payload: {
+        network: {}
+    }
+}
+// 返回值格式
+{
+    id: xxx,
+    payload: boolean // true或者false
+}
+```
+* requestSignature
+> 请求签名
+```$xslt
+// 接收值的格式
+{
+    id: xxx,
+    type: 'requestSignature',
+    payload: {
+        buf: {},
+        messages: [],
+        network: {},
+        requiredFields: {
+            accounts: [],
+            location: [],
+            personal: []
+        },
+        transaction: {
+            actions: [
+                {...}
+            ]
+            ...
+        }
+    }
+}
+// 返回值格式
+{
+    signatures: ['SIG_K1_KmKHgTpLuPNc7L6S7NkaJSyNknUoWuzi4VCKcuyCj1WWCMH2cMtqURaJG8LdeyHk8xSs3nUkGWT6WM4f3NXRjvvurKPPqw'],
+    returnedFields:{}
+}
 ```
 * createTransaction
 > 创建交易
