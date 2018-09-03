@@ -217,7 +217,7 @@ const requiredFields = {
     returnedFields:{}
 }
 ```
-* createTransaction
+* createTransaction (几乎用不到)
 > 创建交易
 ```$xslt
 // 接收值格式
@@ -233,7 +233,7 @@ const requiredFields = {
 }
 // 返回值格式
 ```
-* authenticate
+* authenticate (几乎用不到)
 > 鉴权
 ```
 // 接到的值格式
@@ -248,7 +248,7 @@ const requiredFields = {
     payload: {}
 }
 ```
-* getPublicKey
+* getPublicKey (几乎用不到)
 > 获取公钥
 ```$xslt
 // 接到的值格式
@@ -261,7 +261,7 @@ const requiredFields = {
 }
 // 返回值格式
 ```
-* linkAccount
+* linkAccount (几乎用不到)
 > 连接账号
 ```$xslt
 // 接收值的格式
@@ -276,7 +276,7 @@ const requiredFields = {
 }
 // 返回值格式
 ```
-* getVersion
+* getVersion (几乎用不到)
 > 返回版本信息
 ```
 // 接到的值格式
@@ -291,5 +291,5 @@ const requiredFields = {
     payload: "8.4.0" // 版本号
 }
 ```
-* requireVersion
+* requireVersion (几乎用不到)
 > 旧版本中的方法（三方应用会请求版本号）
