@@ -1,3 +1,5 @@
+# scatter-js 修改
+
 # 说明
 > 这里列出的方法都由三方应用调用，封装的js通过向native app发送消息的方式，把三方应用的传参带给native app，
 经由native app处理得到结果后调用挂载到window对象的executeCallback方法，将结果传给封装的js，再由封装的
@@ -41,22 +43,8 @@ window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.
 ```
 
 ## 方法说明
-* getVersion
-> 返回版本信息
 ```
-// 接到的值格式
-{
-    id: xxxx,  // 唯一随机ID
-    type: 'getVersion', // 类型
-    payload: {} // 载荷
-}
-// 返回的值格式：
-{
-    id: xxx,
-    payload: "8.4.0" // 版本号
-}
-```
-* getIdentity
+* **getIdentity**
 > 返回身份信息
 ```
 接到的值格式：
@@ -110,7 +98,8 @@ const requiredFields = {
     publicKey: "EOS6cMkDMRPKgDdDhCjmzxy1spk6CKJp2kcpFcHdL4vQFwMRXrJbM"
 }
 ```
-* getIdentityFromPermissions
+
+* **getIdentityFromPermissions**
 > 从权限组中返回身份
 ```
 接到的值格式：
@@ -152,7 +141,7 @@ const requiredFields = {
     publicKey: "EOS6cMkDMRPKgDdDhCjmzxy1spk6CKJp2kcpFcHdL4vQFwMRXrJbM"
 }
 ```
-* forgetIdentity
+* **forgetIdentity**
 > 忘记身份
 ```
 // 接到的值格式
@@ -167,66 +156,7 @@ const requiredFields = {
     payload: boolean // true或者false
 }
 ```
-* authenticate
-> 鉴权
-```
-// 接到的值格式
-{
-    id: xxx,
-    type: 'authenticate',
-    payload: {}
-}
-// 返回值格式
-{
-    id: xxx,
-    payload: {}
-}
-```
-* getArbitrarySignature
-> 对任意属性签名
-```$xslt
-// 接到的值格式
-{
-    id: xxx,
-    type: 'requestArbitrarySignature',
-    payload: {
-        publicKey: 'xxxx',
-        data: {},
-        whatfor: 'xxx',
-        isHash: boolean // true或false
-    }
-}
-// 返回值格式
-```
-* getPublicKey
-> 获取公钥
-```$xslt
-// 接到的值格式
-{
-    id: xxx,
-    type: 'getPublicKey',
-    payload: {
-        blockchain: 'xxx'
-    }
-}
-// 返回值格式
-```
-* linkAccount
-> 连接账号
-```$xslt
-// 接收值的格式
-{
-    id: xxx,
-    type: 'linkAccount',
-    payload: {
-        publicKey: 'xxx',
-        account: 'xxx',
-        network: {}
-    }
-}
-// 返回值格式
-```
-* suggestNetwork
+* **suggestNetwork**
 > 请求添加网络
 ```$xslt
 // 接收值的格式
@@ -243,7 +173,7 @@ const requiredFields = {
     payload: boolean // true或者false
 }
 ```
-* requestSignature
+* **requestSignature**
 > 请求签名
 ```$xslt
 // 接收值的格式
@@ -272,6 +202,79 @@ const requiredFields = {
     signatures: ['SIG_K1_KmKHgTpLuPNc7L6S7NkaJSyNknUoWuzi4VCKcuyCj1WWCMH2cMtqURaJG8LdeyHk8xSs3nUkGWT6WM4f3NXRjvvurKPPqw'],
     returnedFields:{}
 }
+```
+* **getArbitrarySignature**
+> 对任意属性签名
+```$xslt
+// 接到的值格式
+{
+    id: xxx,
+    type: 'requestArbitrarySignature',
+    payload: {
+        publicKey: 'xxxx',
+        data: {},
+        whatfor: 'xxx',
+        isHash: boolean // true或false
+    }
+}
+// 返回值格式
+```
+* getVersion
+> 返回版本信息
+```
+// 接到的值格式
+{
+    id: xxxx,  // 唯一随机ID
+    type: 'getVersion', // 类型
+    payload: {} // 载荷
+}
+// 返回的值格式：
+{
+    id: xxx,
+    payload: "8.4.0" // 版本号
+}
+* authenticate
+> 鉴权
+```
+// 接到的值格式
+{
+    id: xxx,
+    type: 'authenticate',
+    payload: {}
+}
+// 返回值格式
+{
+    id: xxx,
+    payload: {}
+}
+```
+* getPublicKey
+> 获取公钥
+```$xslt
+// 接到的值格式
+{
+    id: xxx,
+    type: 'getPublicKey',
+    payload: {
+        blockchain: 'xxx'
+    }
+}
+// 返回值格式
+```
+* linkAccount
+> 连接账号
+```$xslt
+// 接收值的格式
+{
+    id: xxx,
+    type: 'linkAccount',
+    payload: {
+        publicKey: 'xxx',
+        account: 'xxx',
+        network: {}
+    }
+}
+// 返回值格式
 ```
 * createTransaction
 > 创建交易
