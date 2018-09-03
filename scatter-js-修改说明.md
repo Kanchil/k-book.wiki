@@ -43,21 +43,6 @@ window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.
 ```
 
 ## 方法说明
-* getVersion
-> 返回版本信息
-```
-// 接到的值格式
-{
-    id: xxxx,  // 唯一随机ID
-    type: 'getVersion', // 类型
-    payload: {} // 载荷
-}
-// 返回的值格式：
-{
-    id: xxx,
-    payload: "8.4.0" // 版本号
-}
-```
 * getIdentity
 > 返回身份信息
 ```
@@ -169,21 +154,6 @@ const requiredFields = {
     payload: boolean // true或者false
 }
 ```
-* authenticate
-> 鉴权
-```
-// 接到的值格式
-{
-    id: xxx,
-    type: 'authenticate',
-    payload: {}
-}
-// 返回值格式
-{
-    id: xxx,
-    payload: {}
-}
-```
 * getArbitrarySignature
 > 对任意属性签名
 ```$xslt
@@ -196,34 +166,6 @@ const requiredFields = {
         data: {},
         whatfor: 'xxx',
         isHash: boolean // true或false
-    }
-}
-// 返回值格式
-```
-* getPublicKey
-> 获取公钥
-```$xslt
-// 接到的值格式
-{
-    id: xxx,
-    type: 'getPublicKey',
-    payload: {
-        blockchain: 'xxx'
-    }
-}
-// 返回值格式
-```
-* linkAccount
-> 连接账号
-```$xslt
-// 接收值的格式
-{
-    id: xxx,
-    type: 'linkAccount',
-    payload: {
-        publicKey: 'xxx',
-        account: 'xxx',
-        network: {}
     }
 }
 // 返回值格式
@@ -290,6 +232,64 @@ const requiredFields = {
     }
 }
 // 返回值格式
+```
+* authenticate
+> 鉴权
+```
+// 接到的值格式
+{
+    id: xxx,
+    type: 'authenticate',
+    payload: {}
+}
+// 返回值格式
+{
+    id: xxx,
+    payload: {}
+}
+```
+* getPublicKey
+> 获取公钥
+```$xslt
+// 接到的值格式
+{
+    id: xxx,
+    type: 'getPublicKey',
+    payload: {
+        blockchain: 'xxx'
+    }
+}
+// 返回值格式
+```
+* linkAccount
+> 连接账号
+```$xslt
+// 接收值的格式
+{
+    id: xxx,
+    type: 'linkAccount',
+    payload: {
+        publicKey: 'xxx',
+        account: 'xxx',
+        network: {}
+    }
+}
+// 返回值格式
+```
+* getVersion
+> 返回版本信息
+```
+// 接到的值格式
+{
+    id: xxxx,  // 唯一随机ID
+    type: 'getVersion', // 类型
+    payload: {} // 载荷
+}
+// 返回的值格式：
+{
+    id: xxx,
+    payload: "8.4.0" // 版本号
+}
 ```
 * requireVersion
 > 旧版本中的方法（三方应用会请求版本号）
