@@ -61,7 +61,12 @@ const requiredFields = {
     location: ['phone', 'address', 'city', 'state', 'country', 'zipcode'], // 可选
     // 可选
     accounts: [
-        {blockchain:'eos', host:'127.0.0.1', port:8888, chainId:'aca....'}
+        {
+            blockchain:'eos',
+            host:'127.0.0.1',
+            port:8888,
+            chainId:'038f4b0fc8ff18a4f0842a8f0564611f6e96e8535901dd45e43ac8691a1c4dca'
+        }
     ]
 }
 // 返回的值格式：
@@ -88,7 +93,7 @@ const requiredFields = {
             blockchain:'eos',
             name:'testaccount',
             authority:'active',
-            publicKey:'EOS6MRyAjQq...'
+            publicKey:'EOS6cMkDMRPKgDdDhCjmzxy1spk6CKJp2kcpFcHdL4vQFwMRXrJbM'
         }
     ],
     hash: "209fc3ed71c85e55bb9af14258856d66699d5e26ab487e022c61312bb94efd2e",
@@ -103,7 +108,7 @@ const requiredFields = {
 接到的值格式：
 {
     id: xxxx,  // 唯一随机ID
-    type: 'getVersion', // 类型
+    type: 'identityFromPermissions', // 类型
     payload: {} // 载荷
 }
 返回的值格式：
