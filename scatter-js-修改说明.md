@@ -167,13 +167,18 @@ const requiredFields = {
     id: xxx,
     type: 'requestArbitrarySignature',
     payload: {
-        publicKey: 'xxxx',
-        data: {},
+        publicKey: 'EOS6cMkDMRPKgDdDhCjmzxy1spk6CKJp2kcpFcHdL4vQFwMRXrJbM',
+        data: '90b1ca6cba845dcb40860829a594524a102700000000000004454f530000000006e8bdace8b4a6',
         whatfor: 'xxx',
         isHash: boolean // true或false
     }
 }
 // 返回值格式
+{
+    id: xxx,
+    // 签名结果
+    payload: 'SIG_K1_KdX9RvAEwPyrtUht2bHjwo5BeCEVgSAwXxfDMoQuqyHD4hexd35RVdkYYBWUbfJcLMmuMZx4a7rLfRbd6ZAwBQyeYmUGKZ'
+}
 ```
 * suggestNetwork
 > 请求添加网络
