@@ -20,7 +20,7 @@ const params = {
 // 安卓
 window.DAppPlayExtend && window.DAppPlayExtend.sendApiRequest(JSON.stringify(params))
 // iOS
-window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.sendApiRequest.postMessage(params)
+window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.sendApiRequest.postMessage(JSON.stringify(params))
 ```
 
 ## native app回传给封装的js的方式
@@ -38,7 +38,7 @@ window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.
    // result的格式
    result = {
         id: xxx,
-        payload: {}
+        payload: {} // 字符串或者boolean或者map
    }
 ```
 
@@ -188,16 +188,30 @@ const requiredFields = {
 }
 ```
 * requestSignature
-> 请求签名
+> 请求签名(转账示例)
 ```$xslt
 // 接收值的格式
 {
     id: xxx,
     type: 'requestSignature',
     payload: {
-        buf: {},
-        messages: [],
-        network: {},
+        buf: {
+            data: Array(153),
+            type: 'Buffer'
+        },
+        messages: [
+            {
+                authorization: [{ actor: 'thisdingtest', permission: 'actvie' }]
+            }
+        ],
+        network: {
+            blockchain: 'eos',
+            chainId: '038f4b0fc8ff18a4f0842a8f0564611f6e96e8535901dd45e43ac8691a1c4dca',
+            host: 'jungle.cryptolions.io',
+            name: '',
+            port: 18888,
+            protocol: 'http'
+        },
         requiredFields: {
             accounts: [],
             location: [],
@@ -205,9 +219,21 @@ const requiredFields = {
         },
         transaction: {
             actions: [
-                {...}
-            ]
-            ...
+                {
+                    account: 'eosio.toke',
+                    authorization: [{ actor: 'thisdingtest', permission: 'active' }],
+                    data: '90b1ca6cba845dcb40860829a594524a102700000000000004454f530000000006e8bdace8b4a6',
+                    name: 'transfer'
+                }
+            ],
+            context_free_actions: [],
+            delay_sec: 0,
+            expiration: '2018-09-04T06:08:01',
+            max_cpu_usage_ms: 0,
+            net_usage_words: 0,
+            ref_block_num: 15345,
+            ref_block_prefix: 1414019985,
+            transaction_extensions: []
         }
     }
 }
